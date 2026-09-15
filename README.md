@@ -1,59 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Belastingdienst-Style Web App (Laravel + Docker)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Group project: a website inspired by belastingdienst.nl, built with Laravel and containerized with Docker so every teammate runs the exact same environment.
 
-## About Laravel
+## Tech Stack
+- **Laravel** (PHP framework)
+- **Docker & Docker Compose** (app, nginx, MySQL, phpMyAdmin)
+- **MySQL 8** (database)
+- **Nginx** (webserver)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Project Structure
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The Laravel app lives at the repo root — `docker-compose.yml`, `Dockerfile` and `default.conf` sit right next to `app/`, `artisan`, etc.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```
+.
+├── app/                 # Laravel application code
+├── docker-compose.yml   # Defines app, webserver, db, phpmyadmin services
+├── Dockerfile           # PHP-FPM image used by the "app" service
+├── default.conf         # Nginx config used by the "webserver" service
+├── .env.example         # Copy this to .env
+└── README.md
+```
 
-## Learning Laravel
+## Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Every teammate needs installed locally:
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)
+- [Git](https://git-scm.com/downloads)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+You do **not** need PHP, Composer, or MySQL installed locally — everything runs inside Docker.
 
-## Laravel Sponsors
+## Getting Started (every teammate, after cloning)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone <TEAM_REPO_URL>
+cd <repo-folder>
 
-### Premium Partners
+# 1. Copy the example environment file
+cp .env.example .env
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 2. Build and start the containers (app, nginx, mysql, phpmyadmin)
+docker compose up -d --build
 
-## Contributing
+# 3. Install PHP dependencies inside the app container
+docker compose exec app composer install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 4. Generate the Laravel app key
+docker compose exec app php artisan key:generate
 
-## Code of Conduct
+# 5. Run database migrations
+docker compose exec app php artisan migrate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Then open **http://localhost:8000** in your browser — you should see the Laravel welcome page.
 
-## Security Vulnerabilities
+## Services & Ports
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Service | URL | Purpose |
+|---|---|---|
+| App (Nginx) | http://localhost:8000 | The website |
+| phpMyAdmin | http://localhost:8081 | Database GUI (login: `root` / `root`, or see `.env`) |
+| MySQL | localhost:3306 | Direct DB connection (e.g. from TablePlus/DBeaver, user `laravel` / `secret`) |
 
-## License
+The database is served entirely by the `db` container — no local MySQL install is needed or used. Laravel connects to it via `DB_HOST=db` (the Docker service name), which only resolves inside the Docker network; from your host machine (e.g. a GUI client) use `localhost:3306` instead.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Daily Usage
+
+| Action | Command |
+|---|---|
+| Start containers | `docker compose up -d` |
+| Stop containers | `docker compose down` |
+| View logs | `docker compose logs -f` |
+| Run artisan commands | `docker compose exec app php artisan <command>` |
+| Run composer commands | `docker compose exec app composer <command>` |
+| Enter app container shell | `docker compose exec app bash` |
+| Rebuild after Dockerfile changes | `docker compose up -d --build` |
+
+## Git Workflow for the Team
+1. Create a branch per feature: `git checkout -b feature/short-description`
+2. Commit with clear messages: `git commit -m "Add login page layout"`
+3. Push your branch: `git push origin feature/short-description`
+4. Open a Pull Request on GitHub for review before merging.
+
+## Troubleshooting
+
+- **Port already in use** (8000, 8081, or 3306): another program on your machine is using it. Change the left-hand side of the port mapping in `docker-compose.yml` (e.g. `"8001:80"`) and restart with `docker compose up -d`.
+- **`vendor/autoload.php` not found**: dependencies haven't been installed yet — run `docker compose exec app composer install`.
+- **Database connection errors**: make sure the `db` container is healthy (`docker compose ps`) and that `.env` has `DB_HOST=db` (not `127.0.0.1` — that only works from your host machine, not from inside the `app` container).
+
+## Notes
+- Never commit the real `.env` file (it's git-ignored) — only `.env.example`.
+- Never commit `vendor/` or `node_modules/` — they're git-ignored, install them with `composer install` / `npm install`.
