@@ -30,6 +30,12 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'klantnummer' => fake()->unique()->numerify('NL##########'),
+            'street' => fake()->streetName(),
+            'house_number' => (string) fake()->buildingNumber(),
+            'postal_code' => strtoupper(fake()->postcode()),
+            'city' => fake()->city(),
+            'iban' => fake()->iban('NL'),
         ];
     }
 

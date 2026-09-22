@@ -1,6 +1,7 @@
 # Laravel
 /vendor
 /node_modules
+/public/build
 /.env
 /storage/*.key
 /public/hot
