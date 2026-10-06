@@ -24,11 +24,18 @@ class User extends Authenticatable
         'email',
         'password',
         'klantnummer',
+        'date_of_birth',
         'street',
         'house_number',
         'postal_code',
         'city',
         'iban',
+        'number_of_children',
+        'annual_income',
+        'has_partner',
+        'partner_name',
+        'partner_date_of_birth',
+        'partner_income',
     ];
 
     /**
@@ -51,6 +58,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'date_of_birth' => 'date',
+            'number_of_children' => 'integer',
+            'annual_income' => 'decimal:2',
+            'has_partner' => 'boolean',
+            'partner_date_of_birth' => 'date',
+            'partner_income' => 'decimal:2',
         ];
     }
 
@@ -67,5 +80,10 @@ class User extends Authenticatable
     public function messages(): HasMany
     {
         return $this->hasMany(Message::class);
+    }
+
+    public function toeslagApplications(): HasMany
+    {
+        return $this->hasMany(ToeslagApplication::class);
     }
 }

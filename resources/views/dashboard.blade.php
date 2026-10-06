@@ -4,7 +4,13 @@
     <h1 class="text-2xl font-extrabold text-indigo-950">Overzicht</h1>
     <p class="mt-1 text-slate-600">Welkom, {{ auth()->user()->name }}. Klantnummer {{ auth()->user()->klantnummer }}.</p>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <a href="{{ route('toeslagen.index') }}" class="rounded-2xl bg-white border border-indigo-100 shadow-sm p-5 hover:border-indigo-400 transition">
+            <h2 class="font-semibold text-indigo-950">Toeslagen</h2>
+            <p class="mt-2 text-3xl font-bold text-indigo-950">{{ $eligibleToeslagenCount }}</p>
+            <p class="mt-1 text-sm text-slate-500">mogelijk voor u beschikbaar</p>
+        </a>
+
         <a href="{{ route('tax-returns.index') }}" class="rounded-2xl bg-white border border-indigo-100 shadow-sm p-5 hover:border-indigo-400 transition">
             <h2 class="font-semibold text-indigo-950">Aangiften</h2>
             <p class="mt-2 text-3xl font-bold text-indigo-950">{{ $taxReturns->count() }}</p>
