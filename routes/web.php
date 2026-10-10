@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -61,4 +62,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/mijn-gegevens', [ProfileController::class, 'show'])->name('profile.show');
     Route::patch('/mijn-gegevens', [ProfileController::class, 'update'])->name('profile.update');
     Route::patch('/mijn-gegevens/wachtwoord', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    // Only admins can open these pages (see EnsureUserIsAdmin).
+    Route::middleware('admin')->prefix('beheer')->name('admin.')->group(function () {
+        Route::get('/', AdminDashboardController::class)->name('dashboard');
+    });
 });

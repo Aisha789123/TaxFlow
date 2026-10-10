@@ -23,6 +23,11 @@
                     <a href="{{ route('assessments.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('assessments.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Aanslagen</a>
                     <a href="{{ route('messages.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('messages.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Berichten</a>
                     <a href="{{ route('profile.show') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('profile.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Mijn gegevens</a>
+
+                    @if (auth()->user()->isAdmin())
+                        <p class="px-3 pt-5 pb-1 text-xs font-semibold uppercase tracking-wider text-teal-300">Beheer</p>
+                        <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Beheeroverzicht</a>
+                    @endif
                 </nav>
                 <form method="POST" action="{{ route('logout') }}" class="px-3 pb-5">
                     @csrf

@@ -67,6 +67,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
     public function taxReturns(): HasMany
     {
         return $this->hasMany(TaxReturn::class);

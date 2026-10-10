@@ -29,6 +29,12 @@ class DatabaseSeeder extends Seeder
             'iban' => 'NL91ABNA0417164300',
         ]);
 
+        User::factory()->admin()->create([
+            'name' => 'Beheerder',
+            'email' => 'admin@taxflow.test',
+            'klantnummer' => 'NL9999999999',
+        ]);
+
         TaxReturn::factory()->for($user)->createMany([
             [
                 'year' => 2025,
