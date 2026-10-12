@@ -22,7 +22,7 @@
             </div>
         </div>
 
-        <div class="relative reveal" style="transition-delay: 100ms">
+        <div class="relative reveal delay-100">
             <img src="{{ asset('images/homepage/hero-tax-forms.jpg') }}"
                  alt="Belastingformulieren en een rekenmachine op tafel"
                  class="w-full h-80 sm:h-96 object-cover rounded-3xl shadow-lg border border-indigo-100 transition-transform duration-500 hover:scale-[1.02]">
@@ -32,33 +32,33 @@
     {{-- Feature cards --}}
     <div class="mt-20">
         <h2 class="text-2xl font-extrabold text-indigo-950 text-center reveal">Alles wat u nodig heeft, op één plek</h2>
-        <p class="mt-2 text-slate-600 text-center max-w-2xl mx-auto reveal" style="transition-delay: 75ms">
+        <p class="mt-2 text-slate-600 text-center max-w-2xl mx-auto reveal delay-75">
             Van het indienen van uw aangifte tot het opvolgen van berichten: TaxFlow NL houdt het overzichtelijk.
         </p>
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md" style="transition-delay: 0ms">
+            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md delay-0">
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6M9 8h1M4 6a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>
                 </div>
                 <h3 class="mt-4 font-semibold text-indigo-950">Aangifte doen</h3>
                 <p class="mt-1 text-sm text-slate-600">Start, bewaar en verstuur uw jaarlijkse aangifte inkomstenbelasting.</p>
             </div>
-            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md" style="transition-delay: 75ms">
+            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md delay-75">
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-700">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 17V9m5 8V5m5 12v-6"/></svg>
                 </div>
                 <h3 class="mt-4 font-semibold text-indigo-950">Aanslagen bekijken</h3>
                 <p class="mt-1 text-sm text-slate-600">Zie in één oogopslag wat u moet betalen of terugkrijgt.</p>
             </div>
-            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md" style="transition-delay: 150ms">
+            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md delay-150">
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg>
                 </div>
                 <h3 class="mt-4 font-semibold text-indigo-950">Berichtenbox</h3>
                 <p class="mt-1 text-sm text-slate-600">Ontvang berichten over uw aangiften en aanslagen digitaal.</p>
             </div>
-            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md" style="transition-delay: 225ms">
+            <div class="reveal rounded-2xl bg-white p-6 shadow-sm border border-indigo-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md delay-[225ms]">
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-700">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg>
                 </div>
@@ -73,7 +73,7 @@
         <img src="{{ asset('images/homepage/signing-document.jpg') }}"
              alt="Iemand ondertekent een document"
              class="reveal w-full h-72 sm:h-96 object-cover rounded-3xl shadow-lg border border-indigo-100 order-last lg:order-first transition-transform duration-500 hover:scale-[1.02]">
-        <div class="reveal" style="transition-delay: 100ms">
+        <div class="reveal delay-100">
             <h2 class="text-2xl font-extrabold text-indigo-950">In drie stappen geregeld</h2>
             <ol class="mt-6 space-y-6">
                 <li class="flex gap-4">
@@ -122,7 +122,7 @@
         </div>
         <img src="{{ asset('images/homepage/handshake.jpg') }}"
              alt="Handdruk tussen twee mensen als teken van vertrouwen"
-             class="reveal w-full h-72 sm:h-96 object-cover rounded-3xl shadow-lg border border-indigo-100 transition-transform duration-500 hover:scale-[1.02]" style="transition-delay: 100ms">
+             class="reveal w-full h-72 sm:h-96 object-cover rounded-3xl shadow-lg border border-indigo-100 transition-transform duration-500 hover:scale-[1.02] delay-100">
     </div>
 
     {{-- CTA --}}
