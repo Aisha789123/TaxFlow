@@ -168,10 +168,4 @@
             </button>
         </form>
     </div>
-
-    <script>
-        document.getElementById('has_partner')?.addEventListener('change', function (event) {
-            document.getElementById('partner-fields')?.classList.toggle('hidden', !event.target.checked);
-        });
-    </script>
 @endsection

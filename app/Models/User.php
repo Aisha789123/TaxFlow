@@ -64,12 +64,18 @@ class User extends Authenticatable
             'has_partner' => 'boolean',
             'partner_date_of_birth' => 'date',
             'partner_income' => 'decimal:2',
+            'is_blocked' => 'boolean',
         ];
     }
 
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function isBlocked(): bool
+    {
+        return $this->is_blocked === true;
     }
 
     public function taxReturns(): HasMany

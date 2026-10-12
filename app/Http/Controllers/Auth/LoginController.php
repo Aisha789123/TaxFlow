@@ -28,6 +28,15 @@ class LoginController extends Controller
                 ->onlyInput('email');
         }
 
+        // A blocked account has the right password, but may not stay logged in.
+        if (Auth::user()->isBlocked()) {
+            Auth::guard('web')->logout();
+
+            return back()
+                ->withErrors(['email' => 'Uw account is geblokkeerd. Neem contact op met de beheerder.'])
+                ->onlyInput('email');
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'));

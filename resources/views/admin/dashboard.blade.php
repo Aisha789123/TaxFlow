@@ -9,6 +9,7 @@
             <h2 class="font-semibold text-indigo-950">Gebruikers</h2>
             <p class="mt-2 text-3xl font-bold text-indigo-950">{{ $userCount }}</p>
             <p class="mt-1 text-sm text-slate-500">gewone account{{ $userCount === 1 ? '' : 's' }}</p>
+            <a href="{{ route('admin.users.index') }}" class="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline">Gebruikers beheren &rarr;</a>
         </div>
 
         <div class="rounded-2xl bg-white border border-indigo-100 shadow-sm p-5">

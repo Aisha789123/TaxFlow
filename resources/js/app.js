@@ -1,4 +1,6 @@
 import './bootstrap';
+import './confirm';
+import './profile';
 
 const revealElements = document.querySelectorAll('.reveal');
 
