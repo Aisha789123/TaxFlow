@@ -26,7 +26,8 @@
 
                     @if (auth()->user()->isAdmin())
                         <p class="px-3 pt-5 pb-1 text-xs font-semibold uppercase tracking-wider text-teal-300">Beheer</p>
-                        <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Beheeroverzicht</a>
+                        <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Beheeroverzicht</a>
+                        <a href="{{ route('admin.users.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.users.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Gebruikers</a>
                     @endif
                 </nav>
                 <form method="POST" action="{{ route('logout') }}" class="px-3 pb-5">
@@ -54,6 +55,12 @@
                         @if (session('status'))
                             <div class="mb-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
                                 {{ session('status') }}
+                            </div>
+                        @endif
+
+                        @if (session('error'))
+                            <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                                {{ session('error') }}
                             </div>
                         @endif
 

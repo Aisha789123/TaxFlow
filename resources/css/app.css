@@ -14,7 +14,10 @@
     .reveal {
         opacity: 0;
         transform: translateY(18px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        /* No shorthand here, so the Tailwind delay-* classes on the element still work. */
+        transition-property: opacity, transform;
+        transition-duration: 0.6s;
+        transition-timing-function: ease-out;
     }
 
     .reveal.is-visible {

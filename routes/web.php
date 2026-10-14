@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -31,7 +32,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/wachtwoord-resetten', [ResetPasswordController::class, 'store'])->name('password.update');
 });
 
-Route::middleware('auth')->group(function () {
+// 'not-blocked' logs a user out as soon as an admin blocks the account.
+Route::middleware(['auth', 'not-blocked'])->group(function () {
     Route::post('/uitloggen', [LoginController::class, 'destroy'])->name('logout');
 
     Route::get('/mijn-overzicht', DashboardController::class)->name('dashboard');
@@ -66,5 +68,10 @@ Route::middleware('auth')->group(function () {
     // Only admins can open these pages (see EnsureUserIsAdmin).
     Route::middleware('admin')->prefix('beheer')->name('admin.')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
+
+        Route::get('/gebruikers', [AdminUserController::class, 'index'])->name('users.index');
+        Route::patch('/gebruikers/{user}/blokkeren', [AdminUserController::class, 'block'])->name('users.block');
+        Route::patch('/gebruikers/{user}/deblokkeren', [AdminUserController::class, 'unblock'])->name('users.unblock');
+        Route::delete('/gebruikers/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
     });
 });

@@ -51,7 +51,7 @@
                                 Wijzigen
                             </a>
                             <form method="POST" action="{{ route('toeslag-aanvragen.cancel', $aanvraag) }}"
-                                onsubmit="return confirm('Weet u zeker dat u deze aanvraag wilt intrekken?');">
+                                data-confirm="Weet u zeker dat u deze aanvraag wilt intrekken?">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="w-full rounded-full border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
@@ -59,7 +59,7 @@
                                 </button>
                             </form>
                             <form method="POST" action="{{ route('toeslag-aanvragen.destroy', $aanvraag) }}"
-                                onsubmit="return confirm('Weet u zeker dat u deze aanvraag wilt verwijderen? Dit kan niet ongedaan worden gemaakt.');">
+                                data-confirm="Weet u zeker dat u deze aanvraag wilt verwijderen? Dit kan niet ongedaan worden gemaakt.">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="w-full rounded-full border border-red-200 px-4 py-1.5 text-sm font-medium text-red-600 transition hover:bg-red-50">
