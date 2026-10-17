@@ -4,7 +4,7 @@
     <h1 class="text-2xl font-extrabold text-indigo-950">Mijn aanslagen</h1>
     <p class="mt-1 text-slate-600">Voorlopige en definitieve aanslagen inkomstenbelasting.</p>
 
-    <div class="mt-6 overflow-hidden rounded-2xl border border-indigo-100 bg-white shadow-sm">
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-indigo-100 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-indigo-50 text-left text-xs font-semibold uppercase text-indigo-900">
                 <tr>
