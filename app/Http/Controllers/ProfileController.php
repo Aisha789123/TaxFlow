@@ -27,11 +27,16 @@ class ProfileController extends Controller
             'city' => ['nullable', 'string', 'max:255'],
             'iban' => ['nullable', 'string', 'max:34'],
             'annual_income' => ['nullable', 'numeric', 'min:0'],
-            'number_of_children' => ['nullable', 'integer', 'min:0', 'max:20'],
+            'number_of_children' => ['required', 'integer', 'min:0', 'max:20'],
             'has_partner' => ['sometimes', 'boolean'],
             'partner_name' => ['nullable', 'string', 'max:255', 'required_if:has_partner,1'],
             'partner_date_of_birth' => ['nullable', 'date'],
             'partner_income' => ['nullable', 'numeric', 'min:0'],
+        ], [
+            'number_of_children.required' => 'Vul het aantal kinderen in. Heeft u geen kinderen, vul dan 0 in.',
+            'number_of_children.integer' => 'Het aantal kinderen moet een heel getal zijn.',
+            'number_of_children.min' => 'Het aantal kinderen kan niet negatief zijn.',
+            'number_of_children.max' => 'Het aantal kinderen mag maximaal 20 zijn.',
         ]);
 
         $data['has_partner'] = $request->boolean('has_partner');
