@@ -22,6 +22,7 @@
             <h2 class="font-semibold text-indigo-950">Aanvragen</h2>
             <p class="mt-2 text-3xl font-bold text-indigo-950">{{ $pendingApplications }}</p>
             <p class="mt-1 text-sm text-slate-500">wachten op beoordeling</p>
+            <a href="{{ route('admin.applications.index') }}" class="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline">Aanvragen beoordelen &rarr;</a>
         </div>
     </div>
 @endsection
