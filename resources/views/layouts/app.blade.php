@@ -9,13 +9,30 @@
 <body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-teal-50 font-sans text-slate-900 antialiased">
 
     @auth
-        <div class="flex min-h-screen">
-            <aside class="hidden md:flex w-60 shrink-0 flex-col bg-indigo-950 text-indigo-100">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 px-5 py-5 text-lg font-extrabold tracking-tight text-white">
+        <div class="flex min-h-screen flex-col md:flex-row">
+            {{-- Small screens: the sidebar below is hidden until the Menu button opens it (see navigation.js). --}}
+            <header class="flex items-center justify-between border-b border-indigo-100 bg-white/70 px-5 py-3 md:hidden">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-indigo-950">
+                    <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-400 text-indigo-950 font-black text-sm">TF</span>
+                    TaxFlow NL
+                </a>
+                <div class="flex items-center gap-4">
+                    <button type="button" aria-controls="hoofdmenu" aria-expanded="false" class="rounded-lg border border-indigo-200 px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50">
+                        Menu
+                    </button>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="text-sm font-medium text-indigo-700">Uitloggen</button>
+                    </form>
+                </div>
+            </header>
+
+            <aside id="hoofdmenu" class="hidden md:flex w-full md:w-60 shrink-0 flex-col bg-indigo-950 text-indigo-100">
+                <a href="{{ route('dashboard') }}" class="hidden md:flex items-center gap-2 px-5 py-5 text-lg font-extrabold tracking-tight text-white">
                     <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-teal-400 text-indigo-950 font-black">TF</span>
                     TaxFlow NL
                 </a>
-                <nav class="mt-4 flex-1 space-y-1 px-3 text-sm font-medium">
+                <nav aria-label="Hoofdmenu" class="mt-4 flex-1 space-y-1 px-3 text-sm font-medium">
                     <a href="{{ route('dashboard') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('dashboard') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Overzicht</a>
                     <a href="{{ route('toeslagen.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('toeslagen.index') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Toeslagen</a>
                     <a href="{{ route('toeslag-aanvragen.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('toeslag-aanvragen.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Mijn aanvragen</a>
@@ -40,17 +57,6 @@
             </aside>
 
             <div class="flex-1">
-                <header class="flex items-center justify-between border-b border-indigo-100 bg-white/70 px-5 py-3 md:hidden">
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-indigo-950">
-                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-400 text-indigo-950 font-black text-sm">TF</span>
-                        TaxFlow NL
-                    </a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-sm font-medium text-indigo-700">Uitloggen</button>
-                    </form>
-                </header>
-
                 <main>
                     <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8 w-full">
                         @if (session('status'))
