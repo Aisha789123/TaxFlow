@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ToeslagApplicationController as AdminToeslagApplicationController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -73,5 +74,9 @@ Route::middleware(['auth', 'not-blocked'])->group(function () {
         Route::patch('/gebruikers/{user}/blokkeren', [AdminUserController::class, 'block'])->name('users.block');
         Route::patch('/gebruikers/{user}/deblokkeren', [AdminUserController::class, 'unblock'])->name('users.unblock');
         Route::delete('/gebruikers/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+        Route::get('/aanvragen', [AdminToeslagApplicationController::class, 'index'])->name('applications.index');
+        Route::patch('/aanvragen/{aanvraag}/goedkeuren', [AdminToeslagApplicationController::class, 'approve'])->name('applications.approve');
+        Route::patch('/aanvragen/{aanvraag}/afwijzen', [AdminToeslagApplicationController::class, 'reject'])->name('applications.reject');
     });
 });

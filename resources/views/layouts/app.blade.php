@@ -28,6 +28,7 @@
                         <p class="px-3 pt-5 pb-1 text-xs font-semibold uppercase tracking-wider text-teal-300">Beheer</p>
                         <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Beheeroverzicht</a>
                         <a href="{{ route('admin.users.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.users.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Gebruikers</a>
+                        <a href="{{ route('admin.applications.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.applications.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-900' }}">Aanvragen</a>
                     @endif
                 </nav>
                 <form method="POST" action="{{ route('logout') }}" class="px-3 pb-5">
