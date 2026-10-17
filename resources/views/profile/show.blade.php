@@ -79,7 +79,7 @@
                 <div class="mt-4 space-y-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700">Aantal kinderen</label>
-                        <input type="number" min="0" max="20" name="number_of_children" value="{{ old('number_of_children', $user->number_of_children) }}"
+                        <input type="number" min="0" max="20" name="number_of_children" value="{{ old('number_of_children', $user->number_of_children) }}" required
                             class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
                     </div>
                     <div>
