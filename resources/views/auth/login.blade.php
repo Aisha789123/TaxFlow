@@ -6,12 +6,6 @@
             <h1 class="text-2xl font-extrabold text-indigo-950">Inloggen bij TaxFlow NL</h1>
             <p class="mt-1 text-sm text-slate-500">Log in met uw e-mailadres en wachtwoord.</p>
 
-            @if (session('status'))
-                <div class="mt-4 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
-                    {{ session('status') }}
-                </div>
-            @endif
-
             @if ($errors->any())
                 <div class="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {{ $errors->first() }}

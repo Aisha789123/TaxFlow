@@ -8,12 +8,6 @@
                 Vul uw e-mailadres in en we sturen u een link waarmee u een nieuw wachtwoord kunt instellen.
             </p>
 
-            @if (session('status'))
-                <div class="mt-4 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
-                    {{ session('status') }}
-                </div>
-            @endif
-
             @if ($errors->any())
                 <div class="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {{ $errors->first() }}
