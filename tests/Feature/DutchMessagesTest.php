@@ -112,14 +112,12 @@ class DutchMessagesTest extends TestCase
         Notification::fake();
         User::factory()->create(['email' => 'jan@example.com']);
 
-        $this->post(route('password.email'), ['email' => 'jan@example.com'])
-            ->assertSessionHas('status', 'We hebben u een e-mail gestuurd met een link om uw wachtwoord opnieuw in te stellen.');
-
-        $this->post(route('password.email'), ['email' => 'jan@example.com'])
-            ->assertSessionHasErrors(['email' => 'Wacht even voordat u het opnieuw probeert.']);
-
-        $this->post(route('password.email'), ['email' => 'onbekend@example.com'])
-            ->assertSessionHasErrors(['email' => 'We kunnen geen account vinden met dit e-mailadres.']);
+        // Sent, throttled and unknown all get the same general message, so nobody can tell if an account exists.
+        foreach (['jan@example.com', 'jan@example.com', 'onbekend@example.com'] as $email) {
+            $this->post(route('password.email'), ['email' => $email])
+                ->assertSessionHasNoErrors()
+                ->assertSessionHas('status', 'Als het e-mailadres bij ons bekend is, ontvangt u een link om uw wachtwoord opnieuw in te stellen.');
+        }
     }
 
     public function test_password_reset_shows_dutch_messages(): void
@@ -132,6 +130,9 @@ class DutchMessagesTest extends TestCase
         ];
 
         $this->post(route('password.update'), ['token' => 'ongeldig'] + $data)
+            ->assertSessionHasErrors(['email' => 'Deze link om uw wachtwoord opnieuw in te stellen is ongeldig of verlopen.']);
+
+        $this->post(route('password.update'), ['token' => 'ongeldig', 'email' => 'onbekend@example.com'] + $data)
             ->assertSessionHasErrors(['email' => 'Deze link om uw wachtwoord opnieuw in te stellen is ongeldig of verlopen.']);
 
         $this->post(route('password.update'), ['token' => Password::createToken($user)] + $data)

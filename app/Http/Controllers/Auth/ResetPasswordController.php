@@ -39,8 +39,9 @@ class ResetPasswordController extends Controller
             }
         );
 
+        // An unknown email address gets the same message as a wrong token, so it does not reveal accounts.
         return $status === Password::PASSWORD_RESET
             ? redirect()->route('login')->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
+            : back()->withErrors(['email' => __(Password::INVALID_TOKEN)]);
     }
 }
