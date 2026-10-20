@@ -1,45 +1,25 @@
-@extends('layouts.app')
+@extends('layouts.app', ['title' => 'Nieuw wachtwoord instellen', 'centered' => true])
 
 @section('content')
-    <div class="mx-auto max-w-md">
-        <div class="rounded-2xl bg-white border border-indigo-100 shadow-sm p-8">
-            <h1 class="text-2xl font-extrabold text-indigo-950">Nieuw wachtwoord instellen</h1>
-            <p class="mt-1 text-sm text-slate-500">Kies een nieuw wachtwoord voor uw account.</p>
+    <x-auth-card title="Nieuw wachtwoord instellen" intro="Kies een nieuw wachtwoord voor uw account.">
+        <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-4">
+            @csrf
 
-            @if ($errors->any())
-                <div class="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+            <input type="hidden" name="token" value="{{ $token }}">
 
-            <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-4">
-                @csrf
+            <x-auth-input name="email" type="email" label="E-mailadres" :value="old('email', $email)" autocomplete="email" autofocus />
 
-                <input type="hidden" name="token" value="{{ $token }}">
+            <x-auth-input name="password" type="password" label="Nieuw wachtwoord" autocomplete="new-password" hint="Minimaal 8 tekens." />
 
-                <div>
-                    <label for="email" class="block text-sm font-medium text-slate-700">E-mailadres</label>
-                    <input id="email" name="email" type="email" value="{{ old('email', $email) }}" required autofocus
-                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
-                </div>
+            <x-auth-input name="password_confirmation" type="password" label="Nieuw wachtwoord bevestigen" autocomplete="new-password" />
 
-                <div>
-                    <label for="password" class="block text-sm font-medium text-slate-700">Nieuw wachtwoord</label>
-                    <input id="password" name="password" type="password" required
-                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
-                    <p class="mt-1 text-xs text-slate-500">Minimaal 8 tekens.</p>
-                </div>
+            <button type="submit" class="w-full rounded-full bg-indigo-950 px-4 py-2.5 text-white font-semibold transition-all duration-200 hover:bg-indigo-900 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400">
+                Wachtwoord opslaan
+            </button>
+        </form>
 
-                <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-slate-700">Bevestig nieuw wachtwoord</label>
-                    <input id="password_confirmation" name="password_confirmation" type="password" required
-                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
-                </div>
-
-                <button type="submit" class="w-full rounded-full bg-indigo-950 px-4 py-2.5 text-white font-semibold transition-all duration-200 hover:bg-indigo-900 hover:-translate-y-0.5">
-                    Wachtwoord opslaan
-                </button>
-            </form>
-        </div>
-    </div>
+        <x-slot:links>
+            <a href="{{ route('login') }}" class="font-medium text-indigo-700 hover:underline">Terug naar inloggen</a>
+        </x-slot:links>
+    </x-auth-card>
 @endsection

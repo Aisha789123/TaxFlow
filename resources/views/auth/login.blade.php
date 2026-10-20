@@ -1,48 +1,29 @@
-@extends('layouts.app')
+@extends('layouts.app', ['title' => 'Inloggen', 'centered' => true])
 
 @section('content')
-    <div class="mx-auto max-w-md">
-        <div class="rounded-2xl bg-white border border-indigo-100 shadow-sm p-8">
-            <h1 class="text-2xl font-extrabold text-indigo-950">Inloggen bij TaxFlow NL</h1>
-            <p class="mt-1 text-sm text-slate-500">Log in met uw e-mailadres en wachtwoord.</p>
+    <x-auth-card title="Inloggen bij TaxFlow NL" intro="Log in met uw e-mailadres en wachtwoord.">
+        <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-4">
+            @csrf
 
-            @if ($errors->any())
-                <div class="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+            <x-auth-input name="email" type="email" label="E-mailadres" :value="old('email')" autocomplete="email" autofocus />
 
-            <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-4">
-                @csrf
+            <x-auth-input name="password" type="password" label="Wachtwoord" autocomplete="current-password" />
 
-                <div>
-                    <label for="email" class="block text-sm font-medium text-slate-700">E-mailadres</label>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between">
-                        <label for="password" class="block text-sm font-medium text-slate-700">Wachtwoord</label>
-                        <a href="{{ route('password.request') }}" class="text-xs font-medium text-indigo-700 hover:underline">Wachtwoord vergeten?</a>
-                    </div>
-                    <input id="password" name="password" type="password" required
-                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
-                </div>
-
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="flex items-center gap-2 text-sm text-slate-600">
                     <input type="checkbox" name="remember" class="rounded border-slate-300">
                     Ingelogd blijven
                 </label>
+                <a href="{{ route('password.request') }}" class="text-sm font-medium text-indigo-700 hover:underline">Wachtwoord vergeten?</a>
+            </div>
 
-                <button type="submit" class="w-full rounded-full bg-indigo-950 px-4 py-2.5 text-white font-semibold transition-all duration-200 hover:bg-indigo-900 hover:-translate-y-0.5">
-                    Inloggen
-                </button>
-            </form>
+            <button type="submit" class="w-full rounded-full bg-indigo-950 px-4 py-2.5 text-white font-semibold transition-all duration-200 hover:bg-indigo-900 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400">
+                Inloggen
+            </button>
+        </form>
 
-            <p class="mt-6 text-sm text-slate-500 text-center">
-                Nog geen account? <a href="{{ route('register') }}" class="font-medium text-indigo-700 hover:underline">Account aanmaken</a>
-            </p>
-        </div>
-    </div>
+        <x-slot:links>
+            Nog geen account? <a href="{{ route('register') }}" class="font-medium text-indigo-700 hover:underline">Account aanmaken</a>
+        </x-slot:links>
+    </x-auth-card>
 @endsection

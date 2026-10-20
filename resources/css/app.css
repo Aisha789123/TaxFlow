@@ -10,6 +10,22 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* Toon een handcursor bij klikbare elementen. */
+@layer base {
+    a[href],
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    input:is([type='submit'], [type='button'], [type='reset']):not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    [role='button'][aria-disabled='true'],
+    input:is([type='submit'], [type='button'], [type='reset']):disabled {
+        cursor: not-allowed;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .reveal {
         opacity: 0;

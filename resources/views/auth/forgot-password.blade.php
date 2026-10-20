@@ -1,36 +1,19 @@
-@extends('layouts.app')
+@extends('layouts.app', ['title' => 'Wachtwoord vergeten', 'centered' => true])
 
 @section('content')
-    <div class="mx-auto max-w-md">
-        <div class="rounded-2xl bg-white border border-indigo-100 shadow-sm p-8">
-            <h1 class="text-2xl font-extrabold text-indigo-950">Wachtwoord vergeten</h1>
-            <p class="mt-1 text-sm text-slate-500">
-                Vul uw e-mailadres in en we sturen u een link waarmee u een nieuw wachtwoord kunt instellen.
-            </p>
+    <x-auth-card title="Wachtwoord vergeten" intro="Vul uw e-mailadres in. U ontvangt dan per e-mail een link waarmee u een nieuw wachtwoord kunt instellen.">
+        <form method="POST" action="{{ route('password.email') }}" class="mt-6 space-y-4">
+            @csrf
 
-            @if ($errors->any())
-                <div class="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+            <x-auth-input name="email" type="email" label="E-mailadres" :value="old('email')" autocomplete="email" autofocus />
 
-            <form method="POST" action="{{ route('password.email') }}" class="mt-6 space-y-4">
-                @csrf
+            <button type="submit" class="w-full rounded-full bg-indigo-950 px-4 py-2.5 text-white font-semibold transition-all duration-200 hover:bg-indigo-900 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400">
+                Resetlink versturen
+            </button>
+        </form>
 
-                <div>
-                    <label for="email" class="block text-sm font-medium text-slate-700">E-mailadres</label>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-600 focus:ring-indigo-600">
-                </div>
-
-                <button type="submit" class="w-full rounded-full bg-indigo-950 px-4 py-2.5 text-white font-semibold transition-all duration-200 hover:bg-indigo-900 hover:-translate-y-0.5">
-                    Verstuur resetlink
-                </button>
-            </form>
-
-            <p class="mt-6 text-sm text-slate-500 text-center">
-                <a href="{{ route('login') }}" class="font-medium text-indigo-700 hover:underline">Terug naar inloggen</a>
-            </p>
-        </div>
-    </div>
+        <x-slot:links>
+            <a href="{{ route('login') }}" class="font-medium text-indigo-700 hover:underline">Terug naar inloggen</a>
+        </x-slot:links>
+    </x-auth-card>
 @endsection

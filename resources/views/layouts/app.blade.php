@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? 'TaxFlow NL' }} &mdash; Belastingzaken online</title>
+    <title>{{ $title ?? 'TaxFlow NL' }} &mdash; Toeslagen online</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-teal-50 font-sans text-slate-900 antialiased">
@@ -77,40 +77,44 @@
             </div>
         </div>
     @else
-        <header class="bg-indigo-950 text-white">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex items-center justify-between">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-teal-400 text-indigo-950 font-black">TF</span>
-                    TaxFlow NL
-                </a>
-                <div class="flex items-center gap-3">
-                    <a href="{{ route('register') }}" class="hidden sm:inline text-sm font-semibold text-indigo-100 hover:text-white">
-                        Account aanmaken
+        {{-- Column layout keeps the footer at the bottom of the window when a page has little content. --}}
+        <div class="flex min-h-screen flex-col">
+            <header class="bg-indigo-950 text-white">
+                <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex items-center justify-between">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-teal-400 text-indigo-950 font-black">TF</span>
+                        TaxFlow NL
                     </a>
-                    <a href="{{ route('login') }}" class="rounded-full bg-teal-400 text-indigo-950 px-5 py-2 text-sm font-semibold transition-colors hover:bg-teal-300">
-                        Inloggen
-                    </a>
-                </div>
-            </div>
-        </header>
-
-        <main>
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 w-full">
-                @if (session('status'))
-                    <div class="mb-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
-                        {{ session('status') }}
+                    <div class="flex items-center gap-3">
+                        <a href="{{ route('register') }}" class="hidden sm:inline text-sm font-semibold text-indigo-100 hover:text-white">
+                            Account aanmaken
+                        </a>
+                        <a href="{{ route('login') }}" class="rounded-full bg-teal-400 text-indigo-950 px-5 py-2 text-sm font-semibold transition-colors hover:bg-teal-300">
+                            Inloggen
+                        </a>
                     </div>
-                @endif
+                </div>
+            </header>
 
-                @yield('content')
-            </div>
-        </main>
+            {{-- Pages can pass 'centered' => true to place their content vertically between header and footer. --}}
+            <main @class(['flex-1', 'flex flex-col justify-center' => $centered ?? false])>
+                <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 w-full">
+                    @if (session('status'))
+                        <div class="mb-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
+                            {{ session('status') }}
+                        </div>
+                    @endif
 
-        <footer class="text-slate-400 text-sm">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-2 sm:justify-between">
-                <p>&copy; {{ date('Y') }} TaxFlow NL. Alle rechten voorbehouden.</p>
-            </div>
-        </footer>
+                    @yield('content')
+                </div>
+            </main>
+
+            <footer class="text-slate-400 text-sm">
+                <div class="mx-auto max-w-6xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-2 sm:justify-between">
+                    <p>&copy; {{ date('Y') }} TaxFlow NL. Alle rechten voorbehouden.</p>
+                </div>
+            </footer>
+        </div>
     @endauth
 </body>
 </html>
