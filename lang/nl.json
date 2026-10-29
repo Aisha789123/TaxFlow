@@ -1,0 +1,16 @@
+{
+    "Showing": "Toont",
+    "to": "tot",
+    "of": "van",
+    "results": "resultaten",
+    "Go to page :page": "Ga naar pagina :page",
+    "Pagination Navigation": "Navigatie tussen pagina's",
+    "Unauthorized": "Niet ingelogd",
+    "Payment Required": "Betaling vereist",
+    "Forbidden": "Geen toegang",
+    "Not Found": "Niet gevonden",
+    "Page Expired": "Pagina verlopen",
+    "Too Many Requests": "Te veel verzoeken",
+    "Server Error": "Serverfout",
+    "Service Unavailable": "Dienst niet beschikbaar"
+}
